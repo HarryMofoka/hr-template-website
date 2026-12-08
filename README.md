@@ -1,107 +1,36 @@
-# For The People — Enterprise HR Platform
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg) ![License](https://img.shields.io/badge/license-MIT-green.svg) ![React](https://img.shields.io/badge/react-18.0-61DAFB.svg) ![Tailwind](https://img.shields.io/badge/tailwind-3.4-38B2AC.svg)
+# For The People — Precision Industrial Recruitment Platform
 
-> **Defining the standard for industrial recruitment.**  
-> Built for the South African market with precision, trust, and technical expertise.
+A modern recruitment agency storefront and interactive job board built with **React 19**, **Vite 7**, **Tailwind CSS v4**, **Framer Motion 12**, and **React Router v7**.
 
----
+## Features
 
-## 🚀 Overview
+- **Dynamic Job Board (`/candidates`):** Search by keyword and filter by department, location, and employment type (synced to URL query parameters), plus a Recruiter drawer to publish new roles without editing source code.
+- **In-App Job Applications (`/jobs/:id`):** Submit applications directly with CV attachment, POPIA consent, and instant tracking reference IDs (`FTP-APP-...`), alongside a properly encoded `mailto:` fallback.
+- **Validated B2B & Newsletter Flows:** Controlled forms on `/companies`, `/partner`, and the global footer backed by `src/services/api.js` (supports `VITE_API_BASE_URL` or offline `localStorage` persistence).
+- **Accessible & Resilient:** React `ErrorBoundary`, styled 404 fallback (`*`), `MotionConfig reducedMotion="user"`, accessible mobile navigation dialog, branded SEO metadata, `robots.txt`, `sitemap.xml`, and `vercel.json` SPA rewrites.
 
-**For The People** is a modern, high-performance React application designed for an elite recruitment agency specializing in **High-Tech Engineering**, **Construction**, and **Logistics**. 
-
-Authenticated by a "dark mode" aesthetic with glassmorphism effects, magnetic interactions, and smooth localized animations, this project serves as a premium digital storefront for connecting top-tier talent with industry-leading companies.
-
-### ✨ Key Features
-
-- **🇿🇦 Fully Localized**: Content, legal compliance (POPIA/CIPC), and contact details tailored for South Africa.
-- **💼 Integrated Job Board**: Serverless job listing system with detailed role descriptions and direct email application flow.
-- **🎨 Premium UI/UX**:
-  - **Magnetic Navigation**: Interactive buttons that follow cursor movement.
-  - **Glassmorphism**: Modern frosted glass effects on overlays and cards.
-  - **Smooth Animations**: Powered by `framer-motion` for scroll reveals and transitions.
-- **📱 Fully Responsive**: Flawless experience across desktop, tablet, and mobile devices with a custom touch-optimized navigation drawer.
-- **⚡ High Performance**: Built on Vite for instant load times and optimized asset delivery.
-
----
-
-## 🛠️ Technology Stack
-
-| Core | Styling | Animation | Tooling |
-| :--- | :--- | :--- | :--- |
-| **React 18** | **Tailwind CSS** | **Framer Motion** | **Vite** |
-| React Router v6 | Lucide React Icons | CSS Variables | PostCSS |
-| JavaScript (ES6+) | Modern Reset | SVG Graphics | NPM |
-
----
-
-## 📂 Project Structure
+## Getting Started
 
 ```bash
-src/
-├── components/
-│   ├── layout/       # Navbar, Footer, Layout Wrappers
-│   ├── sections/     # Hero, Stats, Services, Quote (Landing Page)
-│   ├── jobs/         # JobCard, Job Board Components
-│   └── utils/        # ScrollToTop, Helper Functions
-├── data/
-│   └── jobs.json     # Mock database for job listings
-├── pages/
-│   ├── Candidates.jsx  # Job Board & Candidate Info
-│   ├── Companies.jsx   # B2B Partner Information
-│   ├── JobDetail.jsx   # Dynamic Job Posting Page
-│   └── ...             # Home, Imprint, Privacy, Terms
-├── App.jsx           # Main Router Configuration
-└── index.css         # Global Styles & Tailwind Directives
+npm install
+cp .env.example .env # optional: set VITE_API_BASE_URL for live API
+npm run dev
 ```
 
----
+## Scripts
 
-## ⚡ Getting Started
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Vite development server |
+| `npm run lint` | Run ESLint across the codebase |
+| `npm test` | Run automated Node test suite (`tests/hr.test.mjs`) |
+| `npm run build` | Build production bundle into `dist/` |
+| `npm run preview` | Preview production build |
 
-### Prerequisites
+## Architecture
 
-- Node.js (v18 or higher)
-- npm or yarn
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module map and service layer overview.
 
-### Installation
+## License
 
-1.  **Clone the repository**
-    ```bash
-    git clone https://github.com/HarryMofoka/hr-template-website.git
-    cd hr-template-website
-    ```
-
-2.  **Install dependencies**
-    ```bash
-    npm install
-    ```
-
-3.  **Start the development server**
-    ```bash
-    npm run dev
-    ```
-
-4.  **Build for production**
-    ```bash
-    npm run build
-    ```
-
----
-
-## 🌍 Localization Details
-
-This project is configured for the **South African** market context:
-- **Currency**: ZAR (R)
-- **Timezone**: SAST (UTC+2)
-- **Legal Jurisdiction**: Johannesburg, South Africa
-- **Data Privacy**: Compliant with **POPIA** (Protection of Personal Information Act)
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
+[MIT](LICENSE)
