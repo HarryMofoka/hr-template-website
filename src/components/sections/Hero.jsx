@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronRight, Activity, Crosshair } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -66,16 +67,22 @@ const Hero = () => {
                         transition={{ duration: 0.6, delay: 0.6 }}
                         className="flex flex-col md:flex-row gap-6"
                     >
-                        <button className="group relative px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-tech uppercase tracking-widest text-sm transition-all duration-300 clip-diagonal overflow-hidden">
+                        <Link
+                            to="/candidates"
+                            className="group relative px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-tech uppercase tracking-widest text-sm transition-all duration-300 clip-diagonal overflow-hidden inline-flex items-center justify-center"
+                        >
                             <span className="relative z-10 flex items-center gap-2">
-                                Find Talent <ChevronRight className="w-4 h-4" />
+                                Find Talent <ChevronRight className="w-4 h-4" aria-hidden="true" />
                             </span>
                             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-                        </button>
+                        </Link>
 
-                        <button className="group px-8 py-4 border border-white/20 text-white font-tech uppercase tracking-widest text-sm hover:bg-white/5 transition-all duration-300 clip-diagonal">
+                        <Link
+                            to="/expertise"
+                            className="group px-8 py-4 border border-white/20 text-white font-tech uppercase tracking-widest text-sm hover:bg-white/5 transition-all duration-300 clip-diagonal inline-flex items-center justify-center"
+                        >
                             About Us
-                        </button>
+                        </Link>
                     </motion.div>
                 </div>
             </div>

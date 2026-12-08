@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Microscope, HardHat, Layers, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -88,9 +89,9 @@ const Services = () => {
                                 <p className="text-sm text-slate-400 max-w-md">Optimization through top-tier talent in logistics and process management.</p>
                             </div>
                             <div className="mt-6 md:mt-0">
-                                <a href="#" className="inline-flex items-center gap-2 text-xs font-tech text-white uppercase tracking-widest hover:text-blue-500 transition-colors">
-                                    Learn More <ArrowRight className="w-4 h-4" />
-                                </a>
+                                <Link to="/sectors" className="inline-flex items-center gap-2 text-xs font-tech text-white uppercase tracking-widest hover:text-blue-500 transition-colors">
+                                    Learn More <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                                </Link>
                             </div>
                         </div>
                     </motion.div>
