@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+/* Google Fonts are loaded via <link rel="stylesheet"> in index.html for optimal CSS import order */
 
 /* Tailwind v4 theme configuration via CSS variables */
 @theme {
@@ -9,7 +9,7 @@
   --color-panel-gray: #0F1218;
 
   --font-manrope: 'Manrope', sans-serif;
-  --font-tech: '"Space Grotesk"', monospace;
+  --font-tech: 'Space Grotesk', monospace;
 }
 
 :root {
@@ -111,4 +111,20 @@ body {
 
 .clip-diagonal {
   clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 0 100%);
+}
+
+/* Accessibility: Focus & Reduced Motion */
+:focus-visible {
+  outline: 2px solid #3B82F6;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

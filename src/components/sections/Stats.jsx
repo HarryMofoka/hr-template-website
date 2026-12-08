@@ -14,7 +14,7 @@ const Stats = () => {
         },
         {
             icon: <Globe className="w-6 h-6 text-blue-500" />,
-            value: "12",
+            value: "8",
             suffix: "",
             label: "Global Locations",
             progressWidth: "66%"

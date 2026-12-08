@@ -1,6 +1,6 @@
-
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
@@ -15,40 +15,48 @@ import Candidates from './pages/Candidates';
 import Companies from './pages/Companies';
 import Insights from './pages/Insights';
 import JobDetail from './pages/JobDetail';
-
+import NotFound from './pages/NotFound';
 import ScrollToTop from './components/utils/ScrollToTop';
+import ErrorBoundary from './components/utils/ErrorBoundary';
 
 function App() {
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="noise-overlay"></div>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <ErrorBoundary>
+          <ScrollToTop />
+          <div className="noise-overlay" aria-hidden="true"></div>
 
-      <Navbar />
+          <Navbar />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
+          <Routes>
+            <Route path="/" element={<Home />} />
 
-        {/* Main Nav Routes */}
-        <Route path="/expertise" element={<Expertise />} />
-        <Route path="/sectors" element={<Sectors />} />
-        <Route path="/network" element={<Network />} />
-        <Route path="/partner" element={<Partner />} />
+            {/* Main Nav Routes */}
+            <Route path="/expertise" element={<Expertise />} />
+            <Route path="/sectors" element={<Sectors />} />
+            <Route path="/network" element={<Network />} />
+            <Route path="/partner" element={<Partner />} />
 
-        {/* Dedicated Footer Nav Routes */}
-        <Route path="/candidates" element={<Candidates />} />
-        <Route path="/companies" element={<Companies />} />
-        <Route path="/insights" element={<Insights />} />
-        <Route path="/jobs/:id" element={<JobDetail />} />
+            {/* Dedicated Footer Nav Routes */}
+            <Route path="/candidates" element={<Candidates />} />
+            <Route path="/companies" element={<Companies />} />
+            <Route path="/insights" element={<Insights />} />
+            <Route path="/jobs/:id" element={<JobDetail />} />
 
-        {/* Legal Routes */}
-        <Route path="/imprint" element={<Imprint />} />
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="/terms" element={<Terms />} />
-      </Routes>
+            {/* Legal Routes */}
+            <Route path="/imprint" element={<Imprint />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
 
-      <Footer />
-    </Router>
+            {/* Fallback 404 */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+
+          <Footer />
+        </ErrorBoundary>
+      </Router>
+    </MotionConfig>
   );
 }
 

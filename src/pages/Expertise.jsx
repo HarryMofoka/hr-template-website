@@ -75,7 +75,7 @@ const Expertise = () => {
                         className="p-8 border border-white/5 bg-slate-900/20 hover:border-blue-500/30 transition-colors"
                     >
                         <Crosshair className="w-10 h-10 text-blue-500 mb-6" />
-                        <h3 className="text-2xl text-white font-semibold uppercase mb-4">Precision Formatting</h3>
+                        <h3 className="text-2xl text-white font-semibold uppercase mb-4">Precision Vetting</h3>
                         <p className="text-slate-400 leading-relaxed">
                             A rigorous vetting process that filters the top 1% of talent, saving you time and ensuring immediate impact.
                         </p>
